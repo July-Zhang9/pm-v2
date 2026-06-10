@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Database
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Logs
+data/logs/*.log
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads
+data/excel/*.xlsx
+data/excel/*.xls
+data/excel/*.csv

@@ -1,0 +1,10 @@
+<header class="topbar">
+    <h1 class="page-title">{{ page_title }}</h1>
+    <div class="topbar-actions">
+        <span class="user-info">{{ user.display_name }} ({{ user.role_codes | join(', ') }})</span>
+        <form action="/auth/logout" method="post" style="display:inline">
+            <input type="hidden" name="csrf_token" value="">
+            <button type="submit" class="btn-text">退出</button>
+        </form>
+    </div>
+</header>

@@ -1,0 +1,20 @@
+<aside class="sidebar" :class="{ collapsed: !sidebarOpen }">
+    <div class="sidebar-brand">
+        <span class="brand-text" x-show="sidebarOpen">PM-V2</span>
+        <button @click="sidebarOpen = !sidebarOpen" class="btn-icon sidebar-toggle">☰</button>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="/" class="nav-item">📊 仪表盘</a>
+        <a href="/admin/datasources" class="nav-item">📥 数据源</a>
+        <a href="/admin/pipelines" class="nav-item">⚙️ 流程管理</a>
+        <a href="/admin/scripts" class="nav-item">📝 脚本管理</a>
+        <a href="/admin/skill-sets" class="nav-item">🧠 Skill</a>
+        <a href="/admin/schedules" class="nav-item">⏰ 调度</a>
+        <a href="/admin/notifications/outbox" class="nav-item">📤 发送箱</a>
+        <a href="/admin/bots" class="nav-item">🤖 机器人</a>
+        <a href="/admin/bindings" class="nav-item">🔗 绑定</a>
+        {% if user.is_admin %}
+        <a href="/admin/users" class="nav-item">👥 用户管理</a>
+        {% endif %}
+    </nav>
+</aside>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app-layout" x-data="{ sidebarOpen: true }">
+    {% include "partials/sidebar.html" %}
+    <main class="main-content">
+        {% include "partials/topbar.html" %}
+        <div class="page-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+{% endblock %}

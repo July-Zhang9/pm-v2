@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="dashboard">
+    <div class="card-grid">
+        <div class="stat-card">
+            <div class="stat-icon">⚙️</div>
+            <div class="stat-value" id="pipeline-count">--</div>
+            <div class="stat-label">流程运行数 (今日)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📤</div>
+            <div class="stat-value" id="outbox-count">--</div>
+            <div class="stat-label">推送消息数 (今日)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🧠</div>
+            <div class="stat-value" id="llm-calls">--</div>
+            <div class="stat-label">LLM 调用 (今日)</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>快捷操作</h2>
+        <div class="quick-actions">
+            <a href="/admin/datasources" class="btn">📥 管理数据源</a>
+            <a href="/admin/pipelines" class="btn">⚙️ 管理流程</a>
+            <a href="/admin/schedules" class="btn">⏰ 管理调度</a>
+            <a href="/admin/notifications/outbox" class="btn">📤 查看发送箱</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
