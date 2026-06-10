@@ -3,7 +3,10 @@ import ast
 import json
 import os
 import platform
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None  # Windows fallback
 import subprocess
 import tempfile
 import time
@@ -133,7 +136,7 @@ class ScriptRunner:
         """Execute the script via subprocess with rlimit and input via stdin."""
 
         def set_limits():
-            if platform.system() != "Windows":
+            if platform.system() != "Windows" and resource is not None:
                 try:
                     resource.setrlimit(resource.RLIMIT_CPU, (limits.cpu_sec, limits.cpu_sec))
                     resource.setrlimit(resource.RLIMIT_AS, (limits.mem_bytes, limits.mem_bytes))

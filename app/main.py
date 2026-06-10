@@ -46,9 +46,24 @@ async def lifespan(app: FastAPI):
 
     # Seed default roles & admin user
     await _seed_defaults()
+
+    # Start scheduler
+    try:
+        from app.scheduler.service import scheduler_service
+        await scheduler_service.start()
+    except Exception as e:
+        logger.warning("scheduler_startup_failed", extra={"error": str(e)})
+
     logger.info("app_started")
 
     yield
+
+    # Stop scheduler
+    try:
+        from app.scheduler.service import scheduler_service
+        await scheduler_service.stop()
+    except Exception:
+        pass
 
     # Shutdown
     await db.disconnect()
@@ -342,20 +357,3 @@ from app.notify.routes import notify_router, bot_router, binding_router
 app.include_router(notify_router)
 app.include_router(bot_router)
 app.include_router(binding_router)
-
-# Scheduler startup
-@app.on_event("startup")
-async def start_scheduler():
-    try:
-        from app.scheduler.service import scheduler_service
-        await scheduler_service.start()
-    except Exception as e:
-        logger.warning("scheduler_startup_failed", extra={"error": str(e)})
-
-@app.on_event("shutdown")
-async def stop_scheduler():
-    try:
-        from app.scheduler.service import scheduler_service
-        await scheduler_service.stop()
-    except Exception:
-        pass
